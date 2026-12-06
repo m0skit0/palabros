@@ -3,6 +3,7 @@ package org.m0skit0.android.palabros.usecase
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.core.net.toUri
 import org.m0skit0.android.palabros.di.koin
 
 typealias DefinitionUseCase = (String) -> Unit
@@ -10,7 +11,7 @@ typealias DefinitionUseCase = (String) -> Unit
 fun definition(
     context: Context = koin.get(),
     word: String,
-    uriProvider: (String) -> Uri? = { url -> Uri.parse(url) },
+    uriProvider: (String) -> Uri? = { url -> url.toUri() },
     intentProvider: (String, Uri) -> Intent = { action, uri -> Intent(action, uri) }
 ) {
     val url = "https://dle.rae.es/${word}"

@@ -1,17 +1,22 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
 }
 
 apply from: 'signing.config.gradle'
 
 android {
-    compileSdk 31
+    namespace = 'org.m0skit0.android.palabros'
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId "org.m0skit0.android.palabros"
-        minSdk 21
-        targetSdk 31
+        minSdk 24
+        targetSdk 37
         versionCode 106
         versionName "0.1-beta07"
 
@@ -27,20 +32,19 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = '1.8'
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
 
     buildFeatures {
-        compose true
+        compose = true
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion '1.0.5'
+    lint {
+        // The app uses Material 2; debug-only Compose tooling brings in Material 3.
+        disable 'UsingMaterialAndMaterial3Libraries'
+        // The bitmap assets have only mdpi originals; Android scales them as needed.
+        disable 'IconMissingDensityFolder'
     }
 
     testOptions {
@@ -61,18 +65,13 @@ dependencies {
     def arrowVersion = "1.0.1"
     implementation "io.arrow-kt:arrow-core:$arrowVersion"
 
-    def composeVersion = "1.1.1"
-    implementation 'androidx.activity:activity-compose:1.4.0'
-    implementation 'androidx.compose.material:material:1.1.1'
-    implementation "androidx.compose.material:material-icons-extended:1.1.1"
-    implementation 'androidx.compose.animation:animation:1.1.1'
-    implementation 'androidx.compose.ui:ui-tooling:1.1.1'
-    implementation "androidx.compose.ui:ui-tooling-preview:1.1.1"
-    implementation "androidx.compose.material:material:$composeVersion"
-    implementation "androidx.compose.material:material-icons-extended:$composeVersion"
-    implementation "androidx.compose.animation:animation:$composeVersion"
-    implementation "androidx.compose.ui:ui-tooling:$composeVersion"
-    implementation "androidx.compose.ui:ui-tooling-preview:$composeVersion"
+    implementation platform('androidx.compose:compose-bom:2026.12.00')
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.compose.material:material'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.compose.animation:animation'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
 
     implementation 'com.beust:klaxon:5.5'
 

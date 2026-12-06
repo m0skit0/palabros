@@ -3,8 +3,8 @@ package org.m0skit0.android.palabros.presentation.playgrid
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.GridCells
-import androidx.compose.foundation.lazy.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
@@ -47,7 +47,7 @@ fun WordGrid(
     playGridState: Flow<PlayGridState> = koin.get<MutableStateFlow<PlayGridState>>(NAMED_PLAY_GRID_STATE_FLOW)
 ) {
     LazyVerticalGrid(
-        cells = GridCells.Fixed(wordLength),
+        columns = GridCells.Fixed(wordLength),
         contentPadding = PaddingValues(gridPadding),
     ) {
         repeat(wordLength * tries) { index ->
