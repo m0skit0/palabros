@@ -6,6 +6,7 @@ plugins {
 apply from: 'signing.config.gradle'
 
 android {
+    namespace 'org.m0skit0.android.palabros'
     compileSdk 31
 
     defaultConfig {
@@ -40,7 +41,7 @@ android {
     }
 
     composeOptions {
-        kotlinCompilerExtensionVersion '1.0.5'
+        kotlinCompilerExtensionVersion '1.5.15'
     }
 }
 
