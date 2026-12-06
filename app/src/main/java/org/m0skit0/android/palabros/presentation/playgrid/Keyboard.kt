@@ -7,9 +7,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.GridCells
-import androidx.compose.foundation.lazy.LazyVerticalGrid
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
@@ -60,7 +60,7 @@ fun Keyboard(
 ) {
     val state = playGridState.collectAsState(initial = PlayGridState())
     LazyVerticalGrid(
-        cells = GridCells.Fixed(layout.first().length),
+        columns = GridCells.Fixed(layout.first().length),
         contentPadding = PaddingValues(gridPadding),
     ) {
         layout.forEach { line ->
