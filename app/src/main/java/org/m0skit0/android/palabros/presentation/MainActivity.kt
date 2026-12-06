@@ -1,6 +1,7 @@
 package org.m0skit0.android.palabros.presentation
 
 import android.content.pm.ActivityInfo
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.m0skit0.android.palabros.di.NAMED_LOAD_WORDS_USE_CASE
@@ -33,10 +35,12 @@ class MainActivity : ComponentActivity(), KoinComponent {
     private val randomWordUseCase: RandomWordUseCase by inject(NAMED_RANDOM_WORD_USE_CASE)
     private val resetStateUseCase: ResetStateUseCase by inject(NAMED_RESET_STATE_USE_CASE)
 
+    // The game board and keyboard currently require a portrait layout.
+    @SuppressLint("SourceLockedOrientationActivity")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT // TODO
-        lifecycleScope.launchWhenCreated {
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        lifecycleScope.launch {
             loadWordsUseCase()
             randomWordUseCase()
         }
