@@ -5,6 +5,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material.MaterialTheme
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -36,10 +42,17 @@ class MainActivity : ComponentActivity(), KoinComponent {
         }
         setContent {
             PalabrosTheme {
-                PlayGrid(
-                    onKeyClick = onKeyClickedUseCase,
-                    onReset = resetStateUseCase,
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(MaterialTheme.colors.primary)
+                        .safeDrawingPadding()
+                ) {
+                    PlayGrid(
+                        onKeyClick = onKeyClickedUseCase,
+                        onReset = resetStateUseCase,
+                    )
+                }
             }
         }
     }
