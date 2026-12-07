@@ -17,7 +17,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.m0skit0.android.palabros.R
-import org.m0skit0.android.palabros.di.NAMED_ABANDON_USE_CASE
 import org.m0skit0.android.palabros.di.NAMED_PLAY_GRID_STATE_FLOW
 import org.m0skit0.android.palabros.di.koin
 import org.m0skit0.android.palabros.presentation.ConfirmationDialog
@@ -37,7 +36,7 @@ private fun OptionBarPreview() {
 @Composable
 fun OptionBar(
     playGridState: Flow<PlayGridState> = koin.get<MutableStateFlow<PlayGridState>>(NAMED_PLAY_GRID_STATE_FLOW),
-    abandonUseCase: AbandonUseCase = koin.get(NAMED_ABANDON_USE_CASE),
+    abandonUseCase: AbandonUseCase = koin.get(),
 ) {
     Row(
         modifier = Modifier
@@ -55,7 +54,7 @@ fun OptionBar(
 @Composable
 private fun AbandonButton(
     playGridState: Flow<PlayGridState> = koin.get<MutableStateFlow<PlayGridState>>(NAMED_PLAY_GRID_STATE_FLOW),
-    abandonUseCase: AbandonUseCase = koin.get(NAMED_ABANDON_USE_CASE)
+    abandonUseCase: AbandonUseCase = koin.get()
 ) {
     val state = playGridState.collectAsState(initial = PlayGridState())
     val showConfirmation = remember { mutableStateOf(false) }

@@ -8,23 +8,26 @@ import org.m0skit0.android.palabros.presentation.playgrid.BACKSPACE
 import org.m0skit0.android.palabros.presentation.playgrid.ENTER
 import org.m0skit0.android.palabros.presentation.playgrid.UNDO
 import org.m0skit0.android.palabros.state.PlayGridState
+import org.m0skit0.android.palabros.state.updateState
 import org.m0skit0.android.palabros.theme.CorrectLetterColor
 import org.m0skit0.android.palabros.theme.MisplacedLetterColor
 import org.m0skit0.android.palabros.theme.WrongLetterColor
 
-typealias OnKeyClickedUseCase = (key: Char) -> Unit
+fun interface OnKeyClickedUseCase : (Char) -> Unit
 
 fun onKeyClicked(
     key: Char,
     state: MutableStateFlow<PlayGridState> = koin.get(NAMED_PLAY_GRID_STATE_FLOW)
 ) {
-    state.value = state.value.cleanFlags().run {
-        if (isFinished) return
-        when (key) {
-            BACKSPACE -> deleteLastChar()
-            UNDO -> deleteWord()
-            ENTER -> checkWord()
-            else -> addChar(key)
+    state.updateState {
+        cleanFlags().run {
+            if (isFinished) return
+            when (key) {
+                BACKSPACE -> deleteLastChar()
+                UNDO -> deleteWord()
+                ENTER -> checkWord()
+                else -> addChar(key)
+            }
         }
     }
 }

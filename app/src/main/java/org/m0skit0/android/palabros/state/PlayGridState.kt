@@ -1,9 +1,16 @@
 package org.m0skit0.android.palabros.state
 
 import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.flow.MutableStateFlow
 
 const val WORD_LENGTH = 5
 const val TRIES = 6
+
+inline fun MutableStateFlow<PlayGridState>.updateState(
+    transform: PlayGridState.() -> PlayGridState,
+) {
+    value = transform(value)
+}
 
 data class PlayGridState(
     val isNotComplete: Boolean = false,
