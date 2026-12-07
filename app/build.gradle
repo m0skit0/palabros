@@ -15,8 +15,8 @@ android {
         applicationId "org.m0skit0.android.palabros"
         minSdk 24
         targetSdk 37
-        versionCode 109
-        versionName "0.4"
+        versionCode 110
+        versionName "0.5"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
