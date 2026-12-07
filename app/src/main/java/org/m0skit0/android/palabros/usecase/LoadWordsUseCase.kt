@@ -8,6 +8,7 @@ import org.m0skit0.android.palabros.data.LoadWordsRepository
 import org.m0skit0.android.palabros.di.NAMED_PLAY_GRID_STATE_FLOW
 import org.m0skit0.android.palabros.di.koin
 import org.m0skit0.android.palabros.state.PlayGridState
+import org.m0skit0.android.palabros.state.updateState
 
 fun interface LoadWordsUseCase : suspend () -> Unit
 
@@ -17,8 +18,8 @@ suspend fun loadWordsUseCase(
     dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
     withContext(dispatcher) {
-        playGridState.value = playGridState.value.copy(isLoading = true)
+        playGridState.updateState { copy(isLoading = true) }
         loadWordsRepository()
-        playGridState.value = playGridState.value.copy(isLoading = false)
+        playGridState.updateState { copy(isLoading = false) }
     }
 }
