@@ -5,7 +5,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
 import org.m0skit0.android.palabros.data.LoadWordsRepository
-import org.m0skit0.android.palabros.di.NAMED_LOAD_WORDS_REPOSITORY
 import org.m0skit0.android.palabros.di.NAMED_PLAY_GRID_STATE_FLOW
 import org.m0skit0.android.palabros.di.koin
 import org.m0skit0.android.palabros.state.PlayGridState
@@ -13,7 +12,7 @@ import org.m0skit0.android.palabros.state.PlayGridState
 fun interface LoadWordsUseCase : suspend () -> Unit
 
 suspend fun loadWordsUseCase(
-    loadWordsRepository: LoadWordsRepository = koin.get(NAMED_LOAD_WORDS_REPOSITORY),
+    loadWordsRepository: LoadWordsRepository = koin.get(),
     playGridState: MutableStateFlow<PlayGridState> = koin.get(NAMED_PLAY_GRID_STATE_FLOW),
     dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {

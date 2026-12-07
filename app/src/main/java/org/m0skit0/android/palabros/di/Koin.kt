@@ -34,7 +34,7 @@ fun Application.initializeKoin() {
     }
 }
 
-val NAMED_PLAY_GRID_STATE_FLOW = named("NAMED_PLAY_GRID_STATE_FLOW")
+val NAMED_PLAY_GRID_STATE_FLOW = named<PlayGridState>()
 private val stateModule = module {
     single(NAMED_PLAY_GRID_STATE_FLOW) { MutableStateFlow(PlayGridState()) }
 }
@@ -53,9 +53,7 @@ private val logModule = module {
     single<Logger>(NAMED_LOGGER) { { message -> log(message) } }
 }
 
-val NAMED_LOAD_WORDS_REPOSITORY = named("NAMED_LOAD_WORDS_REPOSITORY")
-val NAMED_JSON_READER = named("NAMED_JSON_READER")
 private val dataModule = module {
-    single<LoadWordsRepository>(NAMED_LOAD_WORDS_REPOSITORY) { { loadWordsRepository() } }
-    factory<JsonReader>(NAMED_JSON_READER) { { inputStream ->  Klaxon().parseArray(inputStream) } }
+    single<LoadWordsRepository> { LoadWordsRepository { loadWordsRepository() } }
+    factory<JsonReader> { JsonReader { inputStream -> Klaxon().parseArray(inputStream) } }
 }

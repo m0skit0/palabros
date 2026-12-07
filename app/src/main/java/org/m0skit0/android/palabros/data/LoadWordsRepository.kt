@@ -2,18 +2,17 @@ package org.m0skit0.android.palabros.data
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
-import org.m0skit0.android.palabros.di.NAMED_JSON_READER
 import org.m0skit0.android.palabros.di.NAMED_PLAY_GRID_STATE_FLOW
 import org.m0skit0.android.palabros.di.koin
 import org.m0skit0.android.palabros.state.PlayGridState
 import java.io.InputStream
 
-typealias LoadWordsRepository = () -> Unit
-typealias JsonReader = (InputStream) -> List<String>?
+fun interface LoadWordsRepository : () -> Unit
+fun interface JsonReader : (InputStream) -> List<String>?
 
 fun loadWordsRepository(
     context: Context = koin.get(),
-    jsonReader: JsonReader = koin.get(NAMED_JSON_READER),
+    jsonReader: JsonReader = koin.get(),
     playGridState: MutableStateFlow<PlayGridState> = koin.get(NAMED_PLAY_GRID_STATE_FLOW),
 ) {
     playGridState.value = if (playGridState.value.wordDictionary.isEmpty())
