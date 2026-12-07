@@ -17,8 +17,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.m0skit0.android.palabros.R
-import org.m0skit0.android.palabros.di.NAMED_ABANDON_USE_CASE
-import org.m0skit0.android.palabros.di.NAMED_DEFINITION_USE_CASE
 import org.m0skit0.android.palabros.di.NAMED_PLAY_GRID_STATE_FLOW
 import org.m0skit0.android.palabros.di.koin
 import org.m0skit0.android.palabros.presentation.Loading
@@ -44,7 +42,7 @@ fun PlayGrid(
     playGridState: Flow<PlayGridState> = koin.get<MutableStateFlow<PlayGridState>>(
         NAMED_PLAY_GRID_STATE_FLOW
     ),
-    definitionUseCase: DefinitionUseCase = koin.get(NAMED_DEFINITION_USE_CASE),
+    definitionUseCase: DefinitionUseCase = koin.get(),
 ) {
     playGridState.collectAsState(initial = PlayGridState()).value.run {
         if (isLoading) Loading()
@@ -68,7 +66,7 @@ private fun PlayGridColumn(
     playGridState: Flow<PlayGridState> = koin.get<MutableStateFlow<PlayGridState>>(
         NAMED_PLAY_GRID_STATE_FLOW
     ),
-    abandonUseCase: AbandonUseCase = koin.get(NAMED_ABANDON_USE_CASE),
+    abandonUseCase: AbandonUseCase = koin.get(),
 ) {
     Column(
         modifier = Modifier

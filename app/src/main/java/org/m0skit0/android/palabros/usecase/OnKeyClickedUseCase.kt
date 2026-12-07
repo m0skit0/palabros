@@ -12,7 +12,7 @@ import org.m0skit0.android.palabros.theme.CorrectLetterColor
 import org.m0skit0.android.palabros.theme.MisplacedLetterColor
 import org.m0skit0.android.palabros.theme.WrongLetterColor
 
-typealias OnKeyClickedUseCase = (key: Char) -> Unit
+fun interface OnKeyClickedUseCase : (Char) -> Unit
 
 fun onKeyClicked(
     key: Char,
