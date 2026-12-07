@@ -48,9 +48,8 @@ private val useCaseModule = module {
     single<DefinitionUseCase> { DefinitionUseCase { word -> definition(word = word) } }
 }
 
-val NAMED_LOGGER = named("NAMED_LOGGER")
 private val logModule = module {
-    single<Logger>(NAMED_LOGGER) { { message -> log(message) } }
+    single<Logger> { Logger { message -> log(message) } }
 }
 
 private val dataModule = module {
